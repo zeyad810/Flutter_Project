@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:firsttest/category.dart';
+import 'package:firsttest/singlepage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -207,6 +208,14 @@ class _HomeState extends State<Home> {
                       rate: item.rate,
                       rateCount: item.rateCount,
                       price: item.price,
+                      onCardTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => SinglePage(product: item),
+                          ),
+                        );
+                      },
                       onTap: () => toggleSelection(item),
                       icon: isSelected(item)
                           ? Icon(
@@ -214,7 +223,7 @@ class _HomeState extends State<Home> {
                               color: Colors.red.shade900,
                               size: 15,
                             )
-                          : Icon(Icons.add),
+                          : const Icon(Icons.add),
                     );
                   }),
                 ),
